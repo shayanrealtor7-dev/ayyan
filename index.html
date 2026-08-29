@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Ayyan 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:
+        radial-gradient(circle at 50% 35%, #30204d 0%, #120d20 42%, #050509 100%);
+    color:white;
+}
+
+/* ---------------- BACKGROUND ---------------- */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.glow{
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.35;
+    animation:moveGlow 8s ease-in-out infinite alternate;
+}
+
+.glow.one{
+    background:#a855f7;
+    top:-180px;
+    left:-150px;
+}
+
+.glow.two{
+    background:#ec4899;
+    right:-180px;
+    bottom:-180px;
+    animation-delay:2s;
+}
+
+.glow.three{
+    background:#6366f1;
+    left:35%;
+    top:40%;
+    width:250px;
+    height:250px;
+    opacity:.2;
+    animation-delay:4s;
+}
+
+@keyframes moveGlow{
+    from{transform:translate(0,0) scale(1);}
+    to{transform:translate(80px,50px) scale(1.25);}
+}
+
+/* ---------------- STARS ---------------- */
+
+.stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 10px white;
+    animation:twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.15;transform:scale(.5);}
+    50%{opacity:1;transform:scale(1.6);}
+}
+
+/* ---------------- MAIN CARD ---------------- */
+
+.container{
+    position:relative;
+    z-index:5;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:min(900px,100%);
+    min-height:620px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.055);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border-radius:35px;
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.12);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:45px 25px;
+    overflow:hidden;
+    position:relative;
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:35px;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.12),
+        transparent
+    );
+    animation:borderShine 4s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes borderShine{
+    0%{transform:translateX(-100%);}
+    100%{transform:translateX(100%);}
+}
+
+/* ---------------- DATE ---------------- */
+
+.date{
+    font-size:13px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#e8b4ff;
+    margin-bottom:20px;
+    opacity:0;
+    animation:fadeUp 1s .5s forwards;
+}
+
+/* ---------------- CAKE ---------------- */
+
+.cake{
+    position:relative;
+    width:180px;
+    height:160px;
+    margin-bottom:10px;
+    opacity:0;
+    transform:scale(.4);
+    animation:cakePop 1.3s 1s cubic-bezier(.17,.89,.32,1.3) forwards;
+}
+
+@keyframes cakePop{
+    0%{
+        opacity:0;
+        transform:scale(.4) rotate(-10deg);
+    }
+    70%{
+        opacity:1;
+        transform:scale(1.12) rotate(3deg);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1) rotate(0);
+    }
+}
+
+.plate{
+    position:absolute;
+    width:180px;
+    height:18px;
+    background:#eee;
+    border-radius:50%;
+    bottom:8px;
+    left:0;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+
+.cake-body{
+    position:absolute;
+    width:145px;
+    height:75px;
+    left:18px;
+    bottom:22px;
+    background:linear-gradient(#ff82bd,#e94d91);
+    border-radius:12px 12px 20px 20px;
+    box-shadow:inset 0 -12px rgba(0,0,0,.1);
+}
+
+.cake-top{
+    position:absolute;
+    width:145px;
+    height:32px;
+    left:18px;
+    bottom:82px;
+    background:#fff1fa;
+    border-radius:50%;
+    box-shadow:0 4px 0 #f5a1ca;
+}
+
+.cream{
+    position:absolute;
+    width:20px;
+    height:28px;
+    background:#fff;
+    border-radius:0 0 15px 15px;
+    bottom:65px;
+}
+
+.cream.c1{left:35px;}
+.cream.c2{left:65px;}
+.cream.c3{left:95px;}
+.cream.c4{left:125px;}
+
+.candle{
+    position:absolute;
+    width:10px;
+    height:40px;
+    background:repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 5px,
+        #b66cff 5px,
+        #b66cff 10px
+    );
+    bottom:106px;
+    left:85px;
+    border-radius:5px;
+}
+
+.flame{
+    position:absolute;
+    width:17px;
+    height:25px;
+    background:linear-gradient(#fff,#ffd166,#ff7b00);
+    border-radius:50% 50% 50% 50%;
+    left:81px;
+    bottom:143px;
+    filter:drop-shadow(0 0 12px #ffb300);
+    animation:flame 0.45s infinite alternate ease-in-out;
+}
+
+@keyframes flame{
+    from{transform:scale(1) rotate(-3deg);}
+    to{transform:scale(1.2,.9) rotate(4deg);}
+}
+
+/* ---------------- TEXT ---------------- */
+
+.small{
+    font-size:14px;
+    color:#cfc6db;
+    letter-spacing:2px;
+    margin-top:5px;
+    opacity:0;
+    animation:fadeUp 1s 2s forwards;
+}
+
+h1{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(55px,11vw,110px);
+    line-height:.9;
+    margin:10px 0;
+    background:linear-gradient(
+        90deg,
+        #fff,
+        #ffd6f4,
+        #d59cff,
+        #fff
+    );
+    background-size:300% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:
+        nameReveal 1.4s 2.2s cubic-bezier(.2,.8,.2,1) forwards,
+        gradientMove 5s 3.5s linear infinite;
+    opacity:0;
+    transform:translateY(30px) scale(.8);
+}
+
+@keyframes nameReveal{
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes gradientMove{
+    to{background-position:300% center;}
+}
+
+.message{
+    max-width:600px;
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(21px,4vw,29px);
+    line-height:1.35;
+    color:#f4edf9;
+    margin:15px auto;
+    opacity:0;
+    animation:fadeUp 1.3s 3.1s forwards;
+}
+
+.highlight{
+    color:#ff9dd4;
+}
+
+/* ---------------- BUTTON ---------------- */
+
+.button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:100px;
+    background:linear-gradient(135deg,#e879f9,#a855f7);
+    color:white;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:
+        0 10px 30px rgba(168,85,247,.4),
+        0 0 0 rgba(236,72,153,0);
+    opacity:0;
+    animation:
+        fadeUp 1s 4s forwards,
+        pulseButton 2s 5s infinite;
+    transition:.3s;
+}
+
+.button:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+@keyframes pulseButton{
+    0%,100%{box-shadow:0 10px 30px rgba(168,85,247,.4);}
+    50%{box-shadow:0 10px 45px rgba(236,72,153,.8);}
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ---------------- FLOATING HEARTS ---------------- */
+
+.heart{
+    position:fixed;
+    bottom:-40px;
+    z-index:3;
+    pointer-events:none;
+    animation:heartFloat linear forwards;
+}
+
+@keyframes heartFloat{
+    0%{
+        transform:translateY(0) rotate(0deg) scale(.5);
+        opacity:0;
+    }
+    10%{opacity:1;}
+    90%{opacity:.8;}
+    100%{
+        transform:translateY(-110vh) rotate(360deg) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* ---------------- CONFETTI ---------------- */
+
+.confetti{
+    position:fixed;
+    width:8px;
+    height:14px;
+    top:-30px;
+    z-index:20;
+    pointer-events:none;
+    animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+    0%{
+        transform:translateY(0) rotate(0);
+    }
+    100%{
+        transform:translateY(110vh) rotate(900deg);
+    }
+}
+
+/* ---------------- FIREWORKS ---------------- */
+
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    z-index:2;
+    pointer-events:none;
+}
+
+.spark{
+    position:absolute;
+    width:5px;
+    height:35px;
+    border-radius:50%;
+    transform-origin:50% 100%;
+    background:white;
+    box-shadow:0 0 10px #fff;
+}
+
+@keyframes explode{
+    0%{
+        transform:rotate(var(--angle)) translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:rotate(var(--angle)) translateY(var(--distance));
+        opacity:0;
+    }
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:600px){
+
+    .card{
+        min-height:570px;
+        padding:30px 18px;
+        border-radius:28px;
+    }
+
+    .cake{
+        transform:scale(.85);
+        margin-bottom:-5px;
+    }
+
+    h1{
+        font-size:70px;
+    }
+
+    .message{
+        font-size:23px;
+    }
+
+    .date{
+        font-size:11px;
+        letter-spacing:3px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+
+    <div class="stars" id="stars"></div>
+
+</div>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="date">
+            08 • SEPTEMBER • 2026
+        </div>
+
+        <div class="cake">
+
+            <div class="flame"></div>
+            <div class="candle"></div>
+
+            <div class="cake-top"></div>
+
+            <div class="cream c1"></div>
+            <div class="cream c2"></div>
+            <div class="cream c3"></div>
+            <div class="cream c4"></div>
+
+            <div class="cake-body"></div>
+
+            <div class="plate"></div>
+
+        </div>
+
+        <div class="small">
+            TODAY ISN'T JUST ANOTHER DAY...
+        </div>
+
+        <h1>AYYAN</h1>
+
+        <div class="message">
+            Happy Birthday to someone who deserves
+            <span class="highlight">a little extra magic</span>
+            today. ✨
+            <br><br>
+            May this year bring you moments you'll
+            remember forever.
+        </div>
+
+        <button class="button" onclick="celebrate()">
+            ✨ MAKE A WISH
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ---------------- CREATE STARS ---------------- */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDelay =
+        Math.random()*3 + "s";
+
+    star.style.animationDuration =
+        (1 + Math.random()*3) + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* ---------------- FLOATING HEARTS ---------------- */
+
+const hearts = ["💗","💖","💕","💜","✨","🤍"];
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random()*25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random()*6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },12000);
+}
+
+setInterval(createHeart,700);
+
+
+/* ---------------- CONFETTI ---------------- */
+
+function createConfetti(amount=120){
+
+    for(let i=0;i<amount;i++){
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random()*100 + "vw";
+
+        piece.style.animationDuration =
+            (2 + Math.random()*4) + "s";
+
+        piece.style.animationDelay =
+            Math.random()*1.5 + "s";
+
+        const shapes = [
+            "linear-gradient(90deg,#ff7eb3,#ff758c)",
+            "linear-gradient(90deg,#a78bfa,#818cf8)",
+            "linear-gradient(90deg,#fde68a,#f59e0b)",
+            "linear-gradient(90deg,#67e8f9,#22d3ee)"
+        ];
+
+        piece.style.background =
+            shapes[Math.floor(Math.random()*shapes.length)];
+
+        piece.style.transform =
+            `rotate(${Math.random()*360}deg)`;
+
+        document.body.appendChild(piece);
+
+        setTimeout(()=>{
+            piece.remove();
+        },7000);
+    }
+}
+
+
+/* ---------------- FIREWORK ---------------- */
+
+function fireworks(){
+
+    for(let f=0;f<7;f++){
+
+        setTimeout(()=>{
+
+            const firework =
+                document.createElement("div");
+
+            firework.className="firework";
+
+            firework.style.left =
+                (15 + Math.random()*70) + "vw";
+
+            firework.style.top =
+                (10 + Math.random()*45) + "vh";
+
+            const count=18;
+
+            for(let i=0;i<count;i++){
+
+                const spark =
+                    document.createElement("div");
+
+                spark.className="spark";
+
+                const angle =
+                    i*(360/count);
+
+                spark.style.setProperty(
+                    "--angle",
+                    angle+"deg"
+                );
+
+                spark.style.setProperty(
+                    "--distance",
+                    (60+Math.random()*100)+"px"
+                );
+
+                spark.style.animation =
+                    "explode 1s ease-out forwards";
+
+                spark.style.animationDelay =
+                    Math.random()*.15+"s";
+
+                firework.appendChild(spark);
+            }
+
+            document.body.appendChild(firework);
+
+            setTimeout(()=>{
+                firework.remove();
+            },1300);
+
+        },f*350);
+    }
+}
+
+
+/* ---------------- CELEBRATE ---------------- */
+
+function celebrate(){
+
+    createConfetti(180);
+
+    fireworks();
+
+    for(let i=0;i<20;i++){
+
+        setTimeout(()=>{
+            createHeart();
+        },i*100);
+    }
+
+    const button =
+        document.querySelector(".button");
+
+    button.innerHTML =
+        "🎉 HAPPY BIRTHDAY AYYAN!";
+
+    button.style.transform =
+        "scale(1.08)";
+
+    setTimeout(()=>{
+        button.innerHTML =
+            "✨ MAKE A WISH";
+        button.style.transform =
+            "";
+    },3500);
+}
+
+
+/* ---------------- AUTO CELEBRATION ---------------- */
+
+/* Small burst after page finishes loading */
+
+setTimeout(()=>{
+    createConfetti(70);
+    fireworks();
+},5000);
+
+</script>
+
+</body>
+</html>
